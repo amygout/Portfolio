@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-dm-sans)", "DM Sans", "system-ui", "sans-serif"],
+        sans: ["var(--font-hanken)", "Hanken Grotesk", "system-ui", "sans-serif"],
       },
       colors: {
         background: "#F5F5F3",

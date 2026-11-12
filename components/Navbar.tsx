@@ -31,7 +31,7 @@ export default function Navbar() {
       <nav className="relative max-w-6xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="group flex items-center gap-1">
-          <span className="text-[1.1rem] font-black tracking-tight text-ink leading-none select-none">
+          <span className="font-heading text-[1.1rem] font-black tracking-tight text-ink leading-none select-none">
             Amy Gout
           </span>
           <motion.span
