@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import ProjectCard, { type Project } from "./ProjectCard";
 
 const PROJECTS: Project[] = [
@@ -33,28 +33,27 @@ const PROJECTS: Project[] = [
 export default function ProjectGrid() {
   return (
     <section id="work" className="px-6 sm:px-10 max-w-6xl mx-auto pb-32">
-      {/* Section header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-        <div>
-          <p className="text-xs font-semibold text-accent tracking-widest uppercase mb-2">
-            Geselecteerd Werk
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
-            Projecten
-          </h2>
-        </div>
+      <div className="mb-12">
+        <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
+          Projecten
+        </h2>
       </div>
 
-      {/* Grid */}
       <motion.div
         layout
         className="grid grid-cols-1 sm:grid-cols-2 gap-6"
       >
-        <AnimatePresence mode="popLayout">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </AnimatePresence>
+        {PROJECTS.map((project, i) => (
+          <motion.div
+            key={project.slug}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <ProjectCard project={project} />
+          </motion.div>
+        ))}
       </motion.div>
     </section>
   );

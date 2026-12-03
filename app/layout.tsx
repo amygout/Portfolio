@@ -3,12 +3,12 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Amy Gout — UX/UI & Grafisch Ontwerper",
+  title: "Amy Gout — Junior UX-designer",
   description:
-    "Portfolio van Amy Gout, een UX/UI en grafisch ontwerper die heldere, mensgerichte digitale ervaringen maakt.",
+    "Portfolio van Amy Gout, een junior UX-designer die heldere, mensgerichte digitale ervaringen maakt.",
   openGraph: {
-    title: "Amy Gout — UX/UI & Grafisch Ontwerper",
-    description: "Portfolio van Amy Gout, een UX/UI en grafisch ontwerper.",
+    title: "Amy Gout — Junior UX-designer",
+    description: "Portfolio van Amy Gout, junior UX-designer.",
     type: "website",
   },
 };

@@ -25,7 +25,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Koppen en logo blijven in DM Sans, de lopende tekst is Hanken Grotesk */
 h1,
 h2,
 h3,
@@ -33,7 +32,6 @@ h3,
   font-family: var(--font-dm-sans);
 }
 
-/* Underline link animation */
 .nav-link {
   position: relative;
   display: inline-block;
@@ -54,7 +52,6 @@ h3,
   width: 100%;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
