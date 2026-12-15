@@ -14,64 +14,120 @@ const SKILLS = [
 
 export default function About() {
   return (
-    <section id="about" className="px-6 sm:px-10 max-w-6xl mx-auto py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 items-start"
-      >
-        {/* Photo */}
-        <div className="lg:col-span-1">
-          <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-stone-200">
-            <img
-              src="/amy-gout.jpg"
-              alt="Amy Gout"
-              className="w-full h-full object-cover object-top"
-              style={{ filter: "grayscale(1)" }}
-            />
-          </div>
-        </div>
+    <section
+      id="about"
+      className="bg-paper-2"
+      style={{
+        paddingTop: "var(--section-gap)",
+        paddingBottom: "var(--section-gap)",
+      }}
+    >
+      <div className="container">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "var(--space-2xl)",
+            alignItems: "start",
+          }}
+          className="about-grid"
+        >
+          {/* left: head + bio */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-xl)" }}>
+            <div>
+              <h2
+                className="font-display text-ink"
+                style={{ fontSize: "var(--text-section)", margin: 0, maxWidth: "24ch" }}
+              >
+                Over mij
+              </h2>
+            </div>
 
-        {/* Text */}
-        <div className="lg:col-span-2 flex flex-col gap-8">
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight mb-6">
-              Hi, ik ben Amy Gout.
-            </h2>
-            <p className="text-lg text-ink-muted leading-relaxed mb-4">
-              Een 25-jarige junior UX-designer. Mijn kracht ligt in het vertalen van complexe vraagstukken naar heldere, gebruiksvriendelijke ontwerpen — van het eerste onderzoek tot het definitieve product.
-            </p>
-            <p className="text-lg text-ink-muted leading-relaxed">
-              Met een oog voor detail en een passie voor visuele logica maak ik ontwerpen die niet alleen mooi zijn, maar ook echt werken voor de mensen die ze gebruiken.
-            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-md)" }}>
+              <p
+                className="text-ink"
+                style={{ fontSize: "var(--text-lead)", lineHeight: 1.55, maxWidth: "52ch" }}
+              >
+                26 jaar, geboren in Zwitserland, opgegroeid in Nigtevecht, en inmiddels vijf jaar helemaal thuis in Amsterdam. Ik ben product designer met een achtergrond in grafisch ontwerp en een hoofd dat nooit stopt met vragen stellen.
+              </p>
+              <p
+                className="text-muted"
+                style={{ fontSize: "var(--text-md)", lineHeight: 1.65, maxWidth: "52ch" }}
+              >
+                Als ik een billboard of website zie, denk ik meteen: waarom déze keuze? Wat wil dit eigenlijk zeggen? Die nieuwsgierigheid bracht me van grafisch ontwerp naar UX, de plek waar visueel denken en empathie voor de gebruiker samenkomen.
+              </p>
+            </div>
+
+            <a
+              href="#contact"
+              className="text-accent"
+              style={{
+                fontSize: "var(--text-sm)",
+                fontWeight: 600,
+                textDecoration: "underline",
+                textUnderlineOffset: "0.2em",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "var(--space-xs)",
+                width: "fit-content",
+                transition: `opacity var(--dur-short) var(--ease-out)`,
+              }}
+            >
+              Neem contact op
+            </a>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold text-ink-muted tracking-widest uppercase mb-4">
+          {/* right: skills */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "var(--space-lg)",
+              paddingTop: "var(--space-xs)",
+            }}
+          >
+            <span
+              className="text-muted"
+              style={{ fontSize: "var(--text-sm)", fontWeight: 500 }}
+            >
               Vaardigheden
-            </p>
-            <div className="flex flex-wrap gap-2">
+            </span>
+            <ul
+              style={{
+                listStyle: "none",
+                padding: 0,
+                margin: 0,
+                display: "flex",
+                flexDirection: "column",
+                gap: 0,
+              }}
+            >
               {SKILLS.map((skill) => (
-                <span
+                <li
                   key={skill}
-                  className="text-sm font-medium text-ink bg-stone-100 px-3 py-1.5 rounded-full"
+                  className="text-ink"
+                  style={{
+                    fontSize: "var(--text-lead)",
+                    fontFamily: "var(--font-display)",
+                    fontWeight: 600,
+                    letterSpacing: "var(--tracking-display)",
+                    lineHeight: 1.2,
+                    padding: "var(--space-sm) 0",
+                    borderBottom: "1px solid var(--color-rule)",
+                  }}
                 >
                   {skill}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
+        </motion.div>
+      </div>
 
-          <a
-            href="#contact"
-            className="inline-flex items-center text-sm font-semibold text-ink hover:text-accent transition-colors duration-200 w-fit"
-          >
-            Get in touch →
-          </a>
-        </div>
-      </motion.div>
     </section>
   );
 }

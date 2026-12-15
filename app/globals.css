@@ -1,66 +1,205 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap");
-
+/* Hallmark · shape: Letter · genre: editorial · theme: Bloom (deal 2/3, seed hire-me-portfolio-junior-designer-7df1·eb066b8f·2026-12-03·r1) · job: hire · draw: 191280
+ * hero: Index · nav: edge-aligned wordmark, retracting warm backdrop · footer: colophon · imagery: photographs, B&W portrait (user), project covers · signature: B&W portrait close beside Ranade display head with three project index rows on first screen
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, Amy's own projects and name, not a category template */
+/* Hallmark · waive 37 · Ranade display + Hanken Grotesk body + Gambarino outlier (3 active families) · user requires Hanken Grotesk body by name; Geist Mono removed from tokens */
+/* Hallmark · copy: verbatim · bio paragraphs in About kept at user's explicit request ("graag houden over mij tekst") */
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+@import "./tokens.css";
+@import "./base.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-dm-sans: "DM Sans", system-ui, sans-serif;
-  --font-hanken: "Hanken Grotesk", system-ui, sans-serif;
+  /* user constraint: body stays Hanken Grotesk */
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
+/* portrait slot: pure B&W */
+[data-slot="portrait"] > img {
+  filter: grayscale(1) brightness(1.02);
+  mix-blend-mode: normal;
+}
+[data-slot="portrait"]:has(> img)::before {
+  display: none;
 }
 
-html {
-  scroll-behavior: smooth;
+/* project slots: remove Hallmark's sepia tone — project covers should be true-colour */
+[data-slot^="project"] > img,
+.project-cover-img {
+  filter: none;
 }
 
-body {
-  background-color: #F5F5F3;
-  color: #1C1917;
-  font-family: var(--font-hanken);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* hero two-column layout */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  height: 100dvh;        /* exact viewport height so sticky pin works */
+  position: sticky;
+  top: 0;
+  /* no z-index: content sections paint over hero via DOM order */
+}
+.hero-portrait {
+  position: relative;
+  overflow: hidden;      /* clips the scroll-driven scale on portrait */
+}
+.hero-index {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
+  padding-left: calc(var(--gap-columns) * 2);
+  padding-right: var(--gutter);
+  gap: var(--space-2xl);
 }
 
-h1,
-h2,
-h3,
-.font-heading {
-  font-family: var(--font-dm-sans);
+@media (max-width: 60rem) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100dvh;
+    position: relative; /* no sticky on mobile — stacked layout is too tall */
+  }
+  .hero-portrait {
+    min-height: 70vw;
+  }
+  .hero-index {
+    padding-left: var(--gutter);
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
 }
 
-.nav-link {
+@layer utilities {
+  .bg-paper   { background-color: var(--color-paper); }
+  .bg-paper-2 { background-color: var(--color-paper-2); }
+  .bg-paper-3 { background-color: var(--color-paper-3); }
+  .bg-ink     { background-color: var(--color-ink); }
+  .bg-accent  { background-color: var(--color-accent); }
+  .text-ink   { color: var(--color-ink); }
+  .text-ink-2 { color: var(--color-ink-2); }
+  .text-muted { color: var(--color-muted); }
+  .text-accent { color: var(--color-accent); }
+  .border-rule { border-color: var(--color-rule); }
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.05;
+  }
+  .font-outlier {
+    font-family: var(--font-outlier);
+    font-weight: 400;
+  }
+}
+
+/* sections below hero scroll over the sticky hero */
+#work, #about, #contact {
+  position: relative;
+}
+footer {
+  position: relative;
+}
+
+/* 2-column project grid */
+.project-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+}
+
+/* project card hover */
+.project-cover-img {
+  transition: transform var(--dur-long) var(--ease-out);
+}
+.project-card-link:hover .project-cover-img {
+  transform: scale(1.03);
+}
+
+.project-cover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: oklch(21% 0.024 40 / 0.35);
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.project-card-link:hover .project-cover-overlay {
+  opacity: 1;
+}
+.project-card-link:focus-visible .project-cover-overlay {
+  opacity: 1;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* responsive overrides */
+@media (max-width: 60rem) {
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (max-width: 48rem) {
+  .project-grid-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* nav link hover underline */
+.nav-underline {
   position: relative;
   display: inline-block;
 }
-
-.nav-link::after {
+.nav-underline::after {
   content: "";
   position: absolute;
   bottom: -2px;
   left: 0;
-  width: 0;
-  height: 1.5px;
-  background-color: #1C1917;
-  transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.nav-link:hover::after {
   width: 100%;
+  height: 1px;
+  background-color: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.nav-underline:hover::after {
+  transform: scaleX(1);
 }
 
-::-webkit-scrollbar {
-  width: 6px;
+/* project index row hover */
+.project-row {
+  transition: color var(--dur-short) var(--ease-out);
+}
+.project-row:hover {
+  color: var(--color-accent);
+}
+.project-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
-::-webkit-scrollbar-track {
-  background: #F5F5F3;
-}
+/* primary CTA button */
+.cta-primary { transition: opacity var(--dur-short) var(--ease-out); }
+.cta-primary:hover { opacity: 0.85; }
+.cta-primary:active { opacity: 0.7; }
+.cta-primary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-::-webkit-scrollbar-thumb {
-  background: #D6D3D1;
-  border-radius: 99px;
-}
+/* link hover helpers */
+.hover-accent { transition: color var(--dur-short) var(--ease-out); }
+.hover-accent:hover { color: var(--color-accent); }
+.hover-accent:active { opacity: 0.7; }
+.hover-accent:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.hover-light { transition: color var(--dur-short) var(--ease-out); }
+.hover-light:hover { color: var(--color-accent-ink); }
+.hover-light:active { opacity: 0.7; }
+.hover-light:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* project row active */
+.project-row:active { opacity: 0.7; }
