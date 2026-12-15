@@ -13,7 +13,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
-  const backdropOpacity = useTransform(scrollY, [0, 60], [0, 1]);
+  const backdropOpacity = useTransform(scrollY, [0, 80], [0.55, 1]);
 
   useEffect(() => {
     const unsub = scrollY.on("change", (v) => setScrolled(v > 20));
@@ -21,30 +21,58 @@ export default function Navbar() {
   }, [scrollY]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
+    <header
+      className="fixed top-0 left-0 right-0"
+      style={{ zIndex: "var(--z-sticky-nav)" }}
+    >
       <motion.div
-        style={{ opacity: backdropOpacity }}
-        className="absolute inset-0 bg-[#F5F5F3]/80 backdrop-blur-md border-b border-stone-200/60"
+        style={{
+          opacity: backdropOpacity,
+          backgroundColor: "oklch(98.5% 0.005 72 / 0.90)",
+          borderBottom: "1px solid var(--color-rule)",
+        }}
+        className="absolute inset-0 backdrop-blur-sm"
       />
 
-      <nav className="relative max-w-6xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
-        <Link href="/" className="group flex items-center gap-1">
-          <span className="font-heading text-[1.1rem] font-black tracking-tight text-ink leading-none select-none">
+      <nav
+        className="relative container flex items-center justify-between"
+        style={{ height: "64px" }}
+      >
+        <Link
+          href="/"
+          className="flex items-center gap-1 group"
+          aria-label="Amy Gout — naar boven"
+        >
+          <span
+            className="font-display leading-none select-none"
+            style={{ fontSize: "1.05rem" }}
+          >
             Amy Gout
           </span>
           <motion.span
-            className="w-1.5 h-1.5 rounded-full bg-accent mb-3"
-            animate={{ scale: [1, 1.3, 1] }}
+            className="inline-block rounded-full"
+            style={{
+              width: "6px",
+              height: "6px",
+              background: "var(--color-accent)",
+              marginBottom: "10px",
+            }}
+            animate={{ scale: [1, 1.4, 1] }}
             transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
           />
         </Link>
 
-        <ul className="flex items-center gap-8">
+        <ul className="hidden sm:flex items-center" style={{ gap: "var(--space-2xl)" }}>
           {navLinks.map(({ label, href }) => (
             <li key={label}>
               <Link
                 href={href}
-                className="nav-link text-sm font-medium text-ink-muted hover:text-ink transition-colors duration-200"
+                className="nav-underline text-muted"
+                style={{
+                  fontSize: "var(--text-sm)",
+                  fontWeight: 500,
+                  transition: `color var(--dur-short) var(--ease-out)`,
+                }}
               >
                 {label}
               </Link>
