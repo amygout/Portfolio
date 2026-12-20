@@ -58,7 +58,7 @@ export default function About() {
                 className="text-muted"
                 style={{ fontSize: "var(--text-md)", lineHeight: 1.65, maxWidth: "52ch" }}
               >
-                Als ik een billboard of website zie, denk ik meteen: waarom déze keuze? Wat wil dit eigenlijk zeggen? Die nieuwsgierigheid bracht me van grafisch ontwerp naar UX, de plek waar visueel denken en empathie voor de gebruiker samenkomen.
+                Als ik een billboard of website zie, denk ik meteen: waarom déze keuze? Wat wil dit eigenlijk zeggen? Die nieuwsgierigheid bracht me van grafisch ontwerp naar UX/UI design, de plek waar visueel denken en empathie voor de gebruiker samenkomen.
               </p>
             </div>
 

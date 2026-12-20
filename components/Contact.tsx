@@ -39,17 +39,6 @@ export default function Contact() {
             >
               Laten we samenwerken.
             </h2>
-            <p
-              style={{
-                marginTop: "var(--space-lg)",
-                fontSize: "var(--text-md)",
-                lineHeight: 1.65,
-                color: "var(--color-muted)",
-                maxWidth: "44ch",
-              }}
-            >
-              Ik ben beschikbaar voor een vaste rol als junior UX-designer of creatieve samenwerking.
-            </p>
           </div>
 
           {/* right: contact details */}
